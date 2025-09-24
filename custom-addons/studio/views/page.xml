@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_studio_page_form" model="ir.ui.view">
+        <field name="name">studio.page.form</field>
+        <field name="model">studio.page</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="ref" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="book_id"/>
+                    </group>
+
+                    <group>
+                        <field name="page"/>
+                        <field name="idnum"/>
+                        <field name="text"/>
+                    </group>
+
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_studio_page_tree" model="ir.ui.view">
+        <field name="name">studio.page.tree</field>
+        <field name="model">studio.page</field>
+        <field name="arch" type="xml">
+            <list>
+                <!-- <field name="ref"/> -->
+                <field name="idnum"/>
+                <field name="page"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="text"/>
+                <field name="book_id"/>
+                <field name="create_uid" groups="studio.group_studio_admin" widget="many2one_avatar_user" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_page_search" model="ir.ui.view">
+        <field name="name">studio.page.search</field>
+        <field name="model">studio.page</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ref"/>
+                <field name="idnum"/>
+                <field name="page"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="text"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_studio_page" model="ir.actions.act_window">
+        <field name="name">Page</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">studio.page</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_studio_page"
+            name="Page" 
+            parent="menu_studio_settings"
+            action="action_studio_page"
+            sequence="20"/>
+</odoo>
